@@ -1,3 +1,172 @@
 ﻿@inherits LayoutComponentBase
+@using MauiThemeSwitchingAnimation.Services
+@inject IJSRuntime JS
+@inject ISafeAreaService SafeArea
 
-@Body
+<div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo"><span>&#9670;</span> ThemeLab</div>
+        <ul class="sidebar-nav" id="sidebarNav">
+            <li class="active" data-nav="dashboard"><span class="nav-icon">&#9632;</span> 仪表盘</li>
+            <li data-nav="projects"><span class="nav-icon">&#9679;</span> 项目</li>
+            <li data-nav="team"><span class="nav-icon">&#9673;</span> 团队</li>
+            <li data-nav="settings"><span class="nav-icon">&#9638;</span> 设置</li>
+            <li data-nav="prefs"><span class="nav-icon">&#9881;</span> 偏好</li>
+        </ul>
+    </aside>
+
+    <div class="main-area">
+        <div class="topbar">
+            <div class="topbar-left">
+                <button class="hamburger-btn" id="hamburgerBtn" aria-label="打开菜单" @onclick="OpenDrawer">
+                    <span></span><span></span><span></span>
+                </button>
+                <h1>主题切换动画演示</h1>
+                <div class="method-pills" id="methodPills">
+                    <span class="pill-group-label">生产推荐</span>
+                    <button class="method-pill active" data-method="css-transition" @onclick="OnMethodPillClick">CSS Transition</button>
+                    <button class="method-pill" data-method="view-transition" @onclick="OnMethodPillClick">View Transition</button>
+                    <button class="method-pill" data-method="fade" @onclick="OnMethodPillClick">Fade</button>
+                    <button class="method-pill" data-method="slide" @onclick="OnMethodPillClick">Slide</button>
+                    <span class="pill-divider"></span>
+                    <span class="pill-group-label">创意实验</span>
+                    <button class="method-pill" data-method="vt-push-pull" @onclick="OnMethodPillClick">VT Push-Pull</button>
+                    <button class="method-pill" data-method="flip" @onclick="OnMethodPillClick">3D Flip</button>
+                    <button class="method-pill" data-method="wipe" @onclick="OnMethodPillClick">Wipe</button>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <button class="method-select-btn" id="methodSelectBtn" aria-label="选择动画方案" @onclick="OpenSheet">
+                    <span class="method-select-label" id="methodSelectLabel">CSS Transition</span>
+                    <span class="method-select-arrow">&#9662;</span>
+                </button>
+                <div class="theme-toggle-wrapper">
+                    <span class="theme-toggle-label" id="themeLabel">浅色</span>
+                    <button class="theme-toggle-btn" id="themeToggle" aria-label="切换主题" @onclick="OnThemeToggle">
+                        <span class="ti" id="themeIcon">&#9788;</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="method-hint" id="methodHint">
+            <span class="method-hint-dot"></span>
+            <span class="method-hint-prefix">当前方案：</span>
+            <span class="method-hint-code" id="methodName">CSS Transition</span>
+            <span class="method-hint-desc" id="methodDesc">— 全局 transition 属性平滑过渡所有颜色变量</span>
+            <span class="method-hint-tail">生产推荐 4 种 · 创意实验 3 种</span>
+        </div>
+
+        <div class="content" id="pageContent">
+            @Body
+        </div>
+
+        <nav class="bottom-nav" id="bottomNav">
+            <button class="nav-item active" data-nav="dashboard"><span class="nav-item-icon">&#9632;</span><span class="nav-item-label">仪表盘</span></button>
+            <button class="nav-item" data-nav="projects"><span class="nav-item-icon">&#9679;</span><span class="nav-item-label">项目</span></button>
+            <button class="nav-item" data-nav="team"><span class="nav-item-icon">&#9673;</span><span class="nav-item-label">团队</span></button>
+            <button class="nav-item" data-nav="settings"><span class="nav-item-icon">&#9638;</span><span class="nav-item-label">设置</span></button>
+            <button class="nav-item" data-nav="prefs"><span class="nav-item-icon">&#9881;</span><span class="nav-item-label">偏好</span></button>
+        </nav>
+    </div>
+</div>
+
+<div class="sheet-overlay @(_sheetOpen ? "open" : "")" id="sheetOverlay" @onclick="OnSheetOverlayClick">
+    <div class="sheet" id="sheet" @onclick:stopPropagation>
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">切换动画方案</div>
+        <div class="sheet-list">
+            <div class="sheet-section-label">生产推荐</div>
+            <button class="sheet-item active" data-method="css-transition" @onclick="OnMethodPillClick"><span class="sheet-item-name">CSS Transition</span><span class="sheet-item-desc">全局 transition 颜色渐变</span></button>
+            <button class="sheet-item" data-method="view-transition" @onclick="OnMethodPillClick"><span class="sheet-item-name">View Transition API</span><span class="sheet-item-desc">原生圆形展开</span></button>
+            <button class="sheet-item" data-method="fade" @onclick="OnMethodPillClick"><span class="sheet-item-name">Fade 淡入淡出</span><span class="sheet-item-desc">整页淡出过渡</span></button>
+            <button class="sheet-item" data-method="slide" @onclick="OnMethodPillClick"><span class="sheet-item-name">Slide 滑动</span><span class="sheet-item-desc">方向跟随主题切换</span></button>
+            <div class="sheet-section-label">创意实验</div>
+            <button class="sheet-item" data-method="vt-push-pull" @onclick="OnMethodPillClick"><span class="sheet-item-name">VT Push-Pull</span><span class="sheet-item-desc">扩散 / 收缩圆形</span></button>
+            <button class="sheet-item" data-method="flip" @onclick="OnMethodPillClick"><span class="sheet-item-name">3D Flip 翻转</span><span class="sheet-item-desc">180° 卡片翻转</span></button>
+            <button class="sheet-item" data-method="wipe" @onclick="OnMethodPillClick"><span class="sheet-item-name">Wipe 擦除</span><span class="sheet-item-desc">方向跟随主题切换</span></button>
+        </div>
+    </div>
+</div>
+
+<div class="drawer-overlay @(_drawerOpen ? "open" : "")" id="drawerOverlay" @onclick="OnDrawerOverlayClick">
+    <div class="drawer" id="drawer" @onclick:stopPropagation>
+        <div class="drawer-header">
+            <div class="drawer-logo"><span>&#9670;</span> ThemeLab</div>
+            <button class="drawer-close" id="drawerClose" @onclick="CloseDrawer">&times;</button>
+        </div>
+        <ul class="drawer-nav">
+            <li class="active" data-nav="dashboard"><span class="nav-icon">&#9632;</span> 仪表盘</li>
+            <li data-nav="projects"><span class="nav-icon">&#9679;</span> 项目</li>
+            <li data-nav="team"><span class="nav-icon">&#9673;</span> 团队</li>
+            <li data-nav="settings"><span class="nav-icon">&#9638;</span> 设置</li>
+            <li data-nav="prefs"><span class="nav-icon">&#9881;</span> 偏好</li>
+        </ul>
+    </div>
+</div>
+
+@code {
+    private bool _sheetOpen;
+    private bool _drawerOpen;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            try
+            {
+                var h = SafeArea.GetStatusBarHeight();
+                var b = SafeArea.GetNavigationBarHeight();
+                await JS.InvokeVoidAsync("ThemeManager.setNativeSafeAreas", h, b);
+                await JS.InvokeVoidAsync("ThemeManager.ensureReady");
+            }
+            catch { }
+        }
+    }
+
+    private async Task OnThemeToggle(Microsoft.AspNetCore.Components.Web.MouseEventArgs e)
+    {
+        try { await JS.InvokeVoidAsync("ThemeManager.toggleTheme", new { clientX = e.ClientX, clientY = e.ClientY }); }
+        catch { }
+    }
+
+    private async Task OnMethodPillClick()
+    {
+        var method = await JS.InvokeAsync<string>("ThemeManager.getClickedMethod");
+        if (!string.IsNullOrEmpty(method))
+        {
+            await JS.InvokeVoidAsync("ThemeManager.selectMethod", method);
+            _sheetOpen = false;
+            await JS.InvokeVoidAsync("ThemeManager.unlockBodyScroll");
+        }
+    }
+
+    private async Task OpenSheet() {
+        _sheetOpen = true;
+        await JS.InvokeVoidAsync("ThemeManager.openSheet");
+        await JS.InvokeVoidAsync("ThemeManager.lockBodyScroll");
+        StateHasChanged();
+    }
+    private void OnSheetOverlayClick() {
+        _sheetOpen = false;
+        _ = JS.InvokeVoidAsync("ThemeManager.closeSheet");
+        _ = JS.InvokeVoidAsync("ThemeManager.unlockBodyScroll");
+    }
+
+    private async Task OpenDrawer() {
+        _drawerOpen = true;
+        await JS.InvokeVoidAsync("ThemeManager.openDrawer");
+        await JS.InvokeVoidAsync("ThemeManager.lockBodyScroll");
+        StateHasChanged();
+    }
+    private async Task CloseDrawer() {
+        _drawerOpen = false;
+        await JS.InvokeVoidAsync("ThemeManager.closeDrawer");
+        await JS.InvokeVoidAsync("ThemeManager.unlockBodyScroll");
+    }
+    private void OnDrawerOverlayClick() {
+        _drawerOpen = false;
+        _ = JS.InvokeVoidAsync("ThemeManager.closeDrawer");
+        _ = JS.InvokeVoidAsync("ThemeManager.unlockBodyScroll");
+    }
+}

@@ -1,5 +1,144 @@
 ﻿@page "/"
 
-<h1>Hello, world!</h1>
+<div class="breadcrumb">首页 / <span>仪表盘</span></div>
 
-Welcome to your new app.
+<!-- Stats -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-label">总用户</div>
+        <div class="stat-value">12,846</div>
+        <div class="stat-change up"><span class="stat-icon">&#9650;</span> +12.5%</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">活跃会话</div>
+        <div class="stat-value">1,392</div>
+        <div class="stat-change up"><span class="stat-icon">&#9650;</span> +8.3%</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">平均响应</div>
+        <div class="stat-value">43ms</div>
+        <div class="stat-change down"><span class="stat-icon">&#9660;</span> -2.1%</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">错误率</div>
+        <div class="stat-value">0.12%</div>
+        <div class="stat-change down"><span class="stat-icon">&#9660;</span> -0.04%</div>
+    </div>
+</div>
+
+<!-- Info Cards -->
+<div class="section-title">项目概览</div>
+<div class="cards-grid">
+    <div class="info-card">
+        <h4>设计系统重构</h4>
+        <p>组件库统一升级，支持动态主题变量注入与多品牌适配。</p>
+        <span class="card-tag blue">进行中</span>
+    </div>
+    <div class="info-card">
+        <h4>性能优化 V3</h4>
+        <p>首屏渲染优化、按需加载策略、缓存层级重构。</p>
+        <span class="card-tag green">已完成</span>
+    </div>
+    <div class="info-card">
+        <h4>国际化方案</h4>
+        <p>多语言路由、翻译工作流、RTL 布局适配。</p>
+        <span class="card-tag amber">待评审</span>
+    </div>
+</div>
+
+<!-- Table -->
+<div class="section-title">部署状态</div>
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>服务</th>
+                <th>状态</th>
+                <th>版本</th>
+                <th>延迟</th>
+                <th>更新于</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>API Gateway</td>
+                <td><span class="status-badge success">正常</span></td>
+                <td>v2.8.1</td>
+                <td>12ms</td>
+                <td>2 分钟前</td>
+            </tr>
+            <tr>
+                <td>Auth Service</td>
+                <td><span class="status-badge success">正常</span></td>
+                <td>v3.1.0</td>
+                <td>8ms</td>
+                <td>1 分钟前</td>
+            </tr>
+            <tr>
+                <td>Database</td>
+                <td><span class="status-badge warning">高负载</span></td>
+                <td>v15.4</td>
+                <td>45ms</td>
+                <td>30 秒前</td>
+            </tr>
+            <tr>
+                <td>Cache Cluster</td>
+                <td><span class="status-badge success">正常</span></td>
+                <td>v7.2.3</td>
+                <td>3ms</td>
+                <td>10 秒前</td>
+            </tr>
+            <tr>
+                <td>CDN Edge</td>
+                <td><span class="status-badge error">故障</span></td>
+                <td>—</td>
+                <td>—</td>
+                <td>5 分钟前</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- Action Buttons -->
+<div class="action-row">
+    <button class="btn btn-primary" onclick="document.getElementById('themeToggle').click()">
+        切换主题
+    </button>
+    <button class="btn">导出报告</button>
+    <button class="btn">刷新数据</button>
+</div>
+
+<!-- Bar Chart -->
+<div class="section-title">周活跃用户</div>
+<div class="chart-wrap">
+    <div class="chart-bar" style="height:40%"><span>一</span></div>
+    <div class="chart-bar" style="height:65%"><span>二</span></div>
+    <div class="chart-bar" style="height:55%"><span>三</span></div>
+    <div class="chart-bar" style="height:80%"><span>四</span></div>
+    <div class="chart-bar" style="height:70%"><span>五</span></div>
+    <div class="chart-bar" style="height:90%"><span>六</span></div>
+    <div class="chart-bar" style="height:75%"><span>日</span></div>
+</div>
+
+<!-- Code Snippet -->
+<div class="section-title">示例代码</div>
+<div class="code-block">
+    <span class="code-comment">// 自定义主题变量</span>
+    <span><span class="code-keyword">const</span> theme = <span class="code-string">"dark"</span>;</span>
+    <span>document.documentElement.dataset.theme = theme;</span>
+    <span>&nbsp;</span>
+    <span><span class="code-keyword">function</span> <span class="code-fn">toggleTheme</span>() {</span>
+    <span>&nbsp;&nbsp;document.documentElement.classList.<span class="code-fn">toggle</span>(<span class="code-string">"dark"</span>);</span>
+    <span>}</span>
+</div>
+
+<!-- Tip -->
+<div class="tip-area">
+    <p>
+        <strong>&#9654; 提示</strong>
+        方案分为两组：<strong>生产推荐</strong>（CSS Transition / View Transition / Fade / Slide）用于实际项目，
+        <strong>创意实验</strong>（VT Push-Pull / 3D Flip / Wipe）仅供学习参考。
+        Slide 和 Wipe 会跟随切换方向改变动画方向。
+        按键盘 <strong>T</strong> 键也可以快速切换主题。
+    </p>
+</div>

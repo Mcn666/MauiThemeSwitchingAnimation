@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using MauiThemeSwitchingAnimation.Services;
+using Microsoft.Extensions.Logging;
 
 namespace MauiThemeSwitchingAnimation
 {
@@ -15,6 +16,12 @@ namespace MauiThemeSwitchingAnimation
                 });
 
             builder.Services.AddMauiBlazorWebView();
+
+#if ANDROID
+            builder.Services.AddSingleton<ISafeAreaService, MauiThemeSwitchingAnimation.Services.SafeAreaService>();
+#else
+            builder.Services.AddSingleton<ISafeAreaService, MauiThemeSwitchingAnimation.Services.DefaultSafeAreaService>();
+#endif
 
 #if DEBUG
     		builder.Services.AddBlazorWebViewDeveloperTools();
